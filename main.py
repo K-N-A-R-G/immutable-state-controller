@@ -28,3 +28,19 @@ def JSONArray(s_and_end, scan_once, _w=WHITESPACE.match, _ws=WHITESPACE_STR):
             # only chunk body if not explicitly set for backwards
 
 # --- END OF NODE UPDATE ---
+
+
+# --- SYNC DATA BLOCK: COLLECTIONS ---
+    if defaults is not None:
+        defaults = tuple(defaults)
+        if len(defaults) > len(field_names):
+            raise TypeError('Got more default values than field names')
+        field_defaults = dict(reversed(list(zip(reversed(field_names),
+                                                reversed(defaults)))))
+
+    # Variables used in the methods and docstrings
+    field_names = tuple(map(_sys.intern, field_names))
+    num_fields = len(field_names)
+    arg_list = ', '.join(field_names)
+
+# --- END OF NODE UPDATE ---
